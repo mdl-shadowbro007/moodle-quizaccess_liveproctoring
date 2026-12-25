@@ -156,6 +156,8 @@ while ((time() - $starttime) < $maxruntime) {
             $statusmsg = "تبديل نافذة ({$tabcount}) ⚠️";
         } else if (!$hasthumb) {
             $statusmsg = 'متصل (جارٍ تشغيل الكاميرا...)';
+        } else if (isset($row->risk_score) && $row->risk_score < 0) {
+            $statusmsg = 'بانتظار تحليل الذكاء الاصطناعي...';
         } else if (isset($row->face_detected) && $row->face_detected == 0) {
             $statusmsg = 'الوجه غير ظاهر ⚠️';
         } else if (isset($row->face_count) && $row->face_count > 1) {

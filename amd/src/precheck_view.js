@@ -36,6 +36,20 @@ define([], function() {
     let precheckStream = null;
 
     /**
+     * Release the precheck camera stream before navigating to the attempt page.
+     * Otherwise the attempt page may race with the still-closing device and
+     * receive a transient getUserMedia failure.
+     */
+    const stopPrecheckStream = function() {
+        if (precheckStream) {
+            precheckStream.getTracks().forEach(function(track) {
+                track.stop();
+            });
+            precheckStream = null;
+        }
+    };
+
+    /**
      * Query all possible attempt submit buttons on the quiz view page.
      *
      * @return {HTMLElement[]}
@@ -148,6 +162,7 @@ define([], function() {
                     alert(cfg.strings.must_verify_first || 'Please authorize camera and mic first!');
                     return false;
                 }
+                stopPrecheckStream();
                 return true;
             }, true);
         });
@@ -321,6 +336,8 @@ define([], function() {
      */
     const init = function(config) {
         cfg = config;
+
+        window.addEventListener('pagehide', stopPrecheckStream);
 
         // Check if already verified in this browser tab session.
         let alreadyVerified = false;

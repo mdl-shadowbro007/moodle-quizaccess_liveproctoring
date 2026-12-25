@@ -172,7 +172,7 @@ if (!empty($settings) && !empty($settings->referencerequired)) {
 // --- AI Analysis (async via scheduled task) ---
 // Risk analysis is deferred to the analyze_snapshots scheduled task to avoid
 // blocking the student request. Only identity verification (if enabled) ran above.
-$airesult  = ['risk_score' => -1, 'face_detected' => false, 'face_count' => 0,
+$airesult  = ['risk_score' => -1, 'face_detected' => null, 'face_count' => null,
               'suspicious' => false, 'error' => 'Pending AI analysis (async)',
               'identity_match'  => $identityMatch,
               'identity_reason' => $identityReason];
@@ -218,12 +218,17 @@ if (!empty($breach)) {
     $DB->insert_record('quizaccess_liveproctoring_events', $event);
 }
 
-// Return lightweight response.
+// Return lightweight response. AI analysis is asynchronous, so mark it pending
+// and avoid returning face_detected=false before the worker has actually run.
+$aiPending = ((int) ($airesult['risk_score'] ?? -1) < 0);
 header('Content-Type: application/json');
 echo json_encode([
-    'success'      => true,
-    'risk_score'   => $snaprecord->risk_score,
-    'suspicious'   => (bool) $snaprecord->suspicious,
-    'face_detected'=> (bool) $snaprecord->face_detected,
-    'face_count'   => (int) $snaprecord->face_count,
+    'success'        => true,
+    'pending'        => $aiPending,
+    'risk_score'     => (int) $snaprecord->risk_score,
+    'suspicious'     => (bool) $snaprecord->suspicious,
+    'face_detected'  => $aiPending ? null : (bool) $snaprecord->face_detected,
+    'face_count'     => $aiPending ? null : (int) $snaprecord->face_count,
+    'identity_match' => (bool) $identityMatch,
+    'identity_reason'=> $identityReason,
 ]);

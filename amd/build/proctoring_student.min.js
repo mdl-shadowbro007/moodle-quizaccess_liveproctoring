@@ -487,6 +487,36 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
 
             if (video) {
                 video.srcObject = mediaStream;
+
+                // Wait until the camera has produced its first real frame before
+                // starting snapshots. Capturing immediately after srcObject setup
+                // can grab a black 320x240 placeholder frame and trigger false
+                // "no face" AI warnings.
+                let snapshotsStarted = false;
+                const beginSnapshotsWhenReady = function() {
+                    if (snapshotsStarted) {
+                        return;
+                    }
+                    if (!video || video.readyState < 2 || video.videoWidth <= 0 || video.videoHeight <= 0) {
+                        return;
+                    }
+                    snapshotsStarted = true;
+                    video.removeEventListener('loadeddata', beginSnapshotsWhenReady);
+                    video.removeEventListener('canplay', beginSnapshotsWhenReady);
+                    video.removeEventListener('playing', beginSnapshotsWhenReady);
+                    startSnapshots();
+                };
+                video.addEventListener('loadeddata', beginSnapshotsWhenReady);
+                video.addEventListener('canplay', beginSnapshotsWhenReady);
+                video.addEventListener('playing', beginSnapshotsWhenReady);
+                if (typeof video.play === 'function') {
+                    const playPromise = video.play();
+                    if (playPromise && playPromise.catch) {
+                        playPromise.catch(function() {});
+                    }
+                }
+                beginSnapshotsWhenReady();
+                setTimeout(beginSnapshotsWhenReady, 3000);
             }
 
             // Monitor video & audio track liveness.
@@ -510,7 +540,9 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
                 setupAudioSpeechDetection(mediaStream);
             }
 
-            startSnapshots();
+            if (!video) {
+                startSnapshots();
+            }
         }).catch(function() {
             cameraActive = false;
             const errMsg = needMic
@@ -557,8 +589,13 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
             return;
         }
 
-        const w = video.videoWidth  || 320;
-        const h = video.videoHeight || 240;
+        // Do not capture until the video element has a real rendered frame.
+        if (video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
+            return;
+        }
+
+        const w = video.videoWidth;
+        const h = video.videoHeight;
         canvas.width  = w;
         canvas.height = h;
 
@@ -589,16 +626,25 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
         }).then(function(r) {
             return r.json();
         }).then(function(data) {
-            if (data && data.suspicious) {
-                issueWarning('ai_alert');
+            if (!data) {
+                return;
             }
-            if (data && data.identity_match === false) {
+            // Identity verification is synchronous even when AI analysis is pending.
+            if (data.identity_match === false) {
                 issueWarning('identity_mismatch');
             }
-            if (data && data.face_detected === false) {
+            // AI risk analysis is asynchronous. Pending snapshots have no face
+            // result yet and must not be treated as a "no face" violation.
+            if (data.pending === true || data.risk_score === -1) {
+                return;
+            }
+            if (data.suspicious) {
+                issueWarning('ai_alert');
+            }
+            if (data.face_detected === false) {
                 issueWarning('no_face');
             }
-            if (data && data.face_count > 1) {
+            if (data.face_count > 1) {
                 issueWarning('multiple_faces');
             }
         }).catch(function() {
