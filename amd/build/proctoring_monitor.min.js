@@ -238,7 +238,7 @@ define([], function() {
         if (btnAudio && audioStatus) {
             btnAudio.addEventListener('click', function() {
                 audioEnabled = !audioEnabled;
-                audioStatus.textContent = audioEnabled ? 'الصوت: مفعّل' : 'الصوت: مكتوم';
+                audioStatus.textContent = audioEnabled ? (cfg.strings.audiounmuted || 'Audio: Active') : (cfg.strings.audiomuted || 'Audio: Muted');
                 btnAudio.style.opacity = audioEnabled ? '1' : '0.6';
             });
         }

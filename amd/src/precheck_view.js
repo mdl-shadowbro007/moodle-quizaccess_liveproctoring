@@ -145,7 +145,7 @@ define([], function() {
         }
         if (vbtn) {
             vbtn.disabled = false;
-            vbtn.textContent = '🔄 ' + (cfg.strings.btn_verify || 'إعادة محاولة التحقق');
+            vbtn.textContent = '🔄 ' + (cfg.strings.btn_retry || 'Retry Verification');
         }
     };
 
@@ -180,7 +180,7 @@ define([], function() {
         const vbtn = document.getElementById('lp-btn-verify-device');
         if (vbtn) {
             vbtn.disabled = true;
-            vbtn.textContent = '⏳ ' + (cfg.strings.btn_verifying || 'جارٍ الاتصال والتحقق...');
+            vbtn.textContent = '⏳ ' + (cfg.strings.btn_verifying || 'Connecting & verifying hardware...');
         }
 
         const statusCam = document.getElementById('lp-status-cam');
@@ -188,13 +188,13 @@ define([], function() {
         const statusScreen = document.getElementById('lp-status-screen');
 
         if (statusCam) {
-            statusCam.textContent = cfg.strings.checking || 'جارٍ الفحص...';
+            statusCam.textContent = cfg.strings.checking || 'Verifying hardware...';
         }
         if (statusMic) {
-            statusMic.textContent = cfg.strings.checking || 'جارٍ الفحص...';
+            statusMic.textContent = cfg.strings.checking || 'Verifying hardware...';
         }
         if (statusScreen) {
-            statusScreen.textContent = cfg.strings.checking || 'جارٍ الفحص...';
+            statusScreen.textContent = cfg.strings.checking || 'Verifying hardware...';
         }
 
         // Multi-screen detection.
@@ -209,7 +209,7 @@ define([], function() {
             if (isExtended) {
                 if (statusScreen) {
                     statusScreen.className = 'badge bg-danger text-white';
-                    statusScreen.textContent = '❌ شاشات متعددة';
+                    statusScreen.textContent = cfg.strings.screen_multiple || '❌ Multiple displays';
                 }
                 showError(cfg.strings.multimonitorwarning || 'Multiple monitors detected.');
                 return;
@@ -218,7 +218,7 @@ define([], function() {
 
         if (statusScreen) {
             statusScreen.className = 'badge bg-success text-white';
-            statusScreen.textContent = cfg.strings.screen_ok || '✅ شاشة واحدة معتمدة';
+            statusScreen.textContent = cfg.strings.screen_ok || '✅ Single Display Verified';
         }
 
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -264,7 +264,7 @@ define([], function() {
                     mediaStream.getTracks().forEach(function(t) { t.stop(); });
                     if (statusCam) {
                         statusCam.className = 'badge bg-danger text-white';
-                        statusCam.textContent = '❌ كاميرا وهمية مرفوضة';
+                        statusCam.textContent = cfg.strings.cam_virtual || '❌ Virtual camera rejected';
                     }
                     const errTemplate = cfg.strings.virtualcamerablocked || 'Virtual camera detected ({$a}).';
                     showError(errTemplate.replace('{$a}', track.label || 'Virtual Device'));
@@ -284,11 +284,11 @@ define([], function() {
             // Update Status Badges.
             if (statusCam) {
                 statusCam.className = 'badge bg-success text-white';
-                statusCam.textContent = cfg.strings.cam_ok || '✅ متصلة ومطابقة';
+                statusCam.textContent = cfg.strings.cam_ok || '✅ Connected & Verified';
             }
             if (statusMic) {
                 statusMic.className = 'badge bg-success text-white';
-                statusMic.textContent = cfg.strings.mic_ok || '✅ متصل ونشط';
+                statusMic.textContent = cfg.strings.mic_ok || '✅ Connected & Active';
             }
 
             // Mount Video Stream Preview.
@@ -310,7 +310,7 @@ define([], function() {
             // Update Verify Button State.
             if (vbtn) {
                 vbtn.className = 'btn btn-success btn-lg fw-bold shadow-sm';
-                vbtn.textContent = '✅ ' + (cfg.strings.btn_verified || 'تم التحقق من الجهاز بنجاح');
+                vbtn.textContent = '✅ ' + (cfg.strings.btn_verified || 'Device Verified Successfully');
                 vbtn.disabled = true;
                 vbtn.style.pointerEvents = 'none';
             }

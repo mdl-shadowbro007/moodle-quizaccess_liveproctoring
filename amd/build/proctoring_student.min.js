@@ -208,14 +208,15 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
             : (cfg.strings.cameragate_title || 'Webcam & Microphone Required');
 
         const desc = isReconnect
-            ? 'تم إيقاف الامتحان مؤقتاً بسبب انقطاع بث الكاميرا أو الميكروفون. يرجى إعادة تفعيلهما فوراً قبل انتهاء الوقت المتبقي وإلا سيتم إخراجك من الامتحان وتسليمه تلقائياً.'
+            ? (cfg.strings.cameragate_reconnect_desc || 'The exam has been temporarily paused because the camera or microphone stream was disconnected. Please re-enable them immediately before the remaining time expires, or you will be removed from the exam and it will be submitted automatically.')
             : (cfg.strings.cameramic_required || 'Webcam and Microphone access are strictly required to enter this exam. Questions remain blocked until camera and mic access are granted.');
 
         const btnText = isReconnect
-            ? '🔄 إعادة تفعيل الكاميرا والمايك ومتابعة الحل'
-            : (cfg.strings.cameragate_btn || '📷🎤 السماح بالكاميرا والمايك ودخول الامتحان');
+            ? (cfg.strings.cameragate_reconnect_btn || '🔄 Re-enable Camera & Mic and Continue Exam')
+            : (cfg.strings.cameragate_btn || '📷 Enable Camera & Enter Exam');
 
         const reconnectLimit = parseInt(cfg.reconnectgrace, 10) || 15;
+        const countdownText = (cfg.strings.cameragate_countdown || '⏰ Time remaining: <span id="lp-countdown">{$a}</span> seconds before automatic submission').replace('{$a}', reconnectLimit);
 
         gate.innerHTML = `
             <div style="max-width:480px;width:100%;background:#161b22;border:1px solid ${isReconnect ? '#da3633' : '#30363d'};border-radius:16px;padding:32px 24px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,0.6);color:#f0f6fc;">
@@ -224,7 +225,7 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
                 <p style="color:#8b949e;font-size:14px;line-height:1.6;margin:0 0 20px;">${desc}</p>
                 ${isReconnect ? `
                     <div style="background:rgba(218,54,51,0.15);border:1px solid #da3633;border-radius:8px;padding:10px;margin-bottom:20px;color:#f85149;font-weight:bold;font-size:15px;">
-                        ⏰ الوقت المتبقي: <span id="lp-countdown">${reconnectLimit}</span> ثانية قبل الإخراج التلقائي
+                        ${countdownText}
                     </div>
                 ` : ''}
                 <button id="lp-gate-btn" style="background:#238636;color:#fff;border:none;padding:12px 24px;font-size:15px;font-weight:bold;border-radius:8px;cursor:pointer;width:100%;transition:background 0.2s;">
@@ -257,7 +258,7 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
         document.getElementById('lp-gate-btn').addEventListener('click', function() {
             const btn = this;
             btn.disabled = true;
-            btn.textContent = '⏳ جارٍ الاتصال بالكاميرا...';
+            btn.textContent = cfg.strings.cameragate_connecting || '⏳ Connecting to camera...';
             requestCamera(isReconnect);
         });
     };
@@ -277,7 +278,7 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
         }
         if (btn) {
             btn.disabled = false;
-            btn.textContent = cfg.strings.cameragate_retry || '🔄 إعادة المحاولة والسماح بالكاميرا';
+            btn.textContent = cfg.strings.cameragate_retry || '🔄 Retry Camera Access';
         }
     };
 

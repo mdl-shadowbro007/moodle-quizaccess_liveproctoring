@@ -83,6 +83,8 @@ $PAGE->requires->js_call_amd(
             'noface'              => get_string('facenotdetected', 'quizaccess_liveproctoring'),
             'multiface'           => get_string('multiplefaces', 'quizaccess_liveproctoring'),
             'lastseen'            => get_string('lastseen', 'quizaccess_liveproctoring'),
+            'nostudents'          => get_string('nostudents', 'quizaccess_liveproctoring'),
+            'nostudentsdesc'      => get_string('nostudentsdesc', 'quizaccess_liveproctoring'),
             'spotlight'           => get_string('spotlight', 'quizaccess_liveproctoring'),
             'spotlight_title'     => get_string('spotlight_title', 'quizaccess_liveproctoring'),
             'connecting_live'     => get_string('connecting_live', 'quizaccess_liveproctoring'),

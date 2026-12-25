@@ -267,14 +267,14 @@ WebRTC requires a "signaling" channel to exchange SDP session descriptions and I
     - **Screenshot & Print Interception**: Detects `PrintScreen`, `Ctrl+P`, and snipping tool shortcuts (`Ctrl+Shift+S`), immediately clearing system clipboard and flagging `screenshot_attempt`.
     - **Acoustic Speech & Conversation Detection**: Integrated real-time Web Audio API frequency analysis on the student's microphone stream, detecting sustained talking or whispering and flagging `speaking_detected`.
     - **Instant Breach Snapshots**: Automatically captures and uploads a high-resolution camera snapshot at the exact millisecond of any violation, permanently tagging it as evidence.
-    - **Proctor Alert Stream**: Live Monitor immediately chimes, flashes student cards in red, and presents real-time violation badges (`التقاط شاشة 📸`, `تحدث / صوت مرصود 🗣️`, `تبديل نافذة ⚠️`, `الكاميرا محجوبة / مغلقة ❌`).
+    - **Proctor Alert Stream**: Live Monitor immediately chimes, flashes student cards in red, and presents real-time violation badges (`Screenshot Captured 📸`, `Speech / Sound Detected 🗣️`, `Tab Switch ⚠️`, `Camera Blocked / Offline ❌`).
   - **On-Demand Incident Video & Audio Clip Recording (`templates/monitor_dashboard.mustache`, `amd/src/proctoring_monitor.js`, `upload_evidence.php`)**:
     - Added `🔴 Record Evidence Clip` button inside the Spotlight Live Stream modal with live elapsed recording timer.
     - Captures high-definition `.webm` video and audio directly from the student's WebRTC stream and uploads it to Moodle File Storage (`evidence_videos` filearea) as legal/academic integrity proof.
   - **Integrated Post-Exam Media Player & Breach Log Suite (`report.php`, `lib.php`)**:
     - Added dedicated HTML5 video player gallery in post-exam report to review recorded incident video clips with timestamps and file sizes.
     - Added comprehensive **Breach & Security Events Log** table detailing all violations, severities, warnings, and timestamps.
-    - Snapshots gallery enhanced with prominent `🚨 لقطة خرق` badges on violation frames.
+    - Snapshots gallery enhanced with prominent `🚨 Violation Snapshot` badges on violation frames.
   - **100% Arabic & English Parity**: Verified language parity across 100 localized keys and zero security vulnerabilities.
 
 ### 🌟 v1.0.22 (Build `2026102622`) — 2026-10-26
@@ -396,11 +396,11 @@ WebRTC requires a "signaling" channel to exchange SDP session descriptions and I
     - 1 tab switch -> 35% Risk (Yellow Warning)
     - 2 tab switches -> 70% Risk (Red High Risk)
     - Camera blocked / denied -> 75% Risk (Red High Risk)
-  - **Direct Status Badges on Student Cards (`proctoring_monitor.js`)**: Real-time display of behavioral status on student cards (e.g. `تبديل نافذة (1) ⚠️`, `الكاميرا محجوبة / مغلقة ❌`, `الوجه غير ظاهر ⚠️`) ensuring instructors immediately see the exact reason behind elevated risk scores.
+  - **Direct Status Badges on Student Cards (`proctoring_monitor.js`)**: Real-time display of behavioral status on student cards (e.g. `Tab Switch (1) ⚠️`, `Camera Blocked / Offline ❌`, `Face Not Visible ⚠️`) ensuring instructors immediately see the exact reason behind elevated risk scores.
 
 ### 🌟 v1.0.4 (Build `2026102505`) — 2026-10-25
 - **Android Screen Overlay & Permission Tapjacking Mitigation:**
-  - Deferred HTML overlay and watermark injection until AFTER `getUserMedia()` permission prompt resolution, preventing Android OS tapjacking security block (`يتعذر على الموقع طلب الإذن بسبب التراكمات`).
+  - Deferred HTML overlay and watermark injection until AFTER `getUserMedia()` permission prompt resolution, preventing Android OS tapjacking security block (`The site cannot request permission because of overlapping elements`).
   - Added clean DOM state during browser permission requests for zero-friction tablet authorizations.
 
 ### 🌟 v1.0.3 (Build `2026102504`) — 2026-10-25
@@ -413,7 +413,7 @@ WebRTC requires a "signaling" channel to exchange SDP session descriptions and I
 
 ### 🌟 v1.0.2 (Build `2026102503`) — 2026-10-25
 - **Moodle 4.4+ Access Manager SQL & Namespace Compatibility Hotfix:**
-  - Resolved `HTTP ERROR 500` on quiz entry (`mod/quiz/view.php`) caused by `dml_exception: أنواع متفاوتة من معاملات استعلام sql!!`.
+  - Resolved `HTTP ERROR 500` on quiz entry (`mod/quiz/view.php`) caused by `dml_exception: mixed types of SQL query parameters!!`.
   - Refactored `get_settings_sql($quizid)` in `rule.php` to return query fragments `[$fields, $joins, $params]` rather than full SQL statements, preventing SQL parameter placeholder collisions with Moodle's `mod_quiz\access_manager`.
   - Added `use mod_quiz\quiz_settings;` and dynamic class aliases for full compatibility with Moodle 4.2+ through 4.5+ class loading architecture.
   - Optimized rule instantiation in `make()` to check pre-joined `$quiz->liveproctoring_enablecamera`, avoiding redundant database queries on non-proctored quizzes.

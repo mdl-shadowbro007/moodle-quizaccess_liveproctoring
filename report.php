@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && optional_param('deleteall', 0, PARA
     $DB->delete_records('quizaccess_liveproctoring_snaps', ['quizid' => $quizid]);
     redirect(
         new moodle_url('/mod/quiz/accessrule/liveproctoring/report.php', ['cmid' => $cmid, 'quizid' => $quizid]),
-        'All snapshots for this quiz have been deleted.',
+        get_string('report:deleted_quiz', 'quizaccess_liveproctoring'),
         null,
         \core\output\notification::NOTIFY_SUCCESS
     );
@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && optional_param('deletecourse', 0, P
     );
     redirect(
         new moodle_url('/mod/quiz/accessrule/liveproctoring/report.php', ['cmid' => $cmid, 'quizid' => $quizid]),
-        'All snapshots for this course have been deleted.',
+        get_string('report:deleted_course', 'quizaccess_liveproctoring'),
         null,
         \core\output\notification::NOTIFY_SUCCESS
     );
@@ -111,9 +111,9 @@ echo html_writer::start_tag('table', ['class' => 'generaltable fullwidth']);
 echo html_writer::start_tag('thead');
 echo html_writer::tag('tr',
     html_writer::tag('th', get_string('student', 'moodle')) .
-    html_writer::tag('th', 'Snapshots') .
-    html_writer::tag('th', 'Max Risk') .
-    html_writer::tag('th', 'Avg Risk') .
+    html_writer::tag('th', get_string('report:snapshots', 'quizaccess_liveproctoring')) .
+    html_writer::tag('th', get_string('report:max_risk', 'quizaccess_liveproctoring')) .
+    html_writer::tag('th', get_string('report:avg_risk', 'quizaccess_liveproctoring')) .
     html_writer::tag('th', get_string('suspicious', 'quizaccess_liveproctoring')) .
     html_writer::tag('th', '')
 );
@@ -137,7 +137,7 @@ foreach ($students as $st) {
         html_writer::tag('td', $st->maxrisk >= 0 ? (int) $st->maxrisk : '—') .
         html_writer::tag('td', $st->avgrisk !== null ? round($st->avgrisk, 1) : '—') .
         html_writer::tag('td', (int) $st->suspiciouscount) .
-        html_writer::tag('td', html_writer::link($detailurl, 'View Snapshots')),
+        html_writer::tag('td', html_writer::link($detailurl, get_string('report:view_snapshots', 'quizaccess_liveproctoring'))),
         ['class' => $riskclass]
     );
 }
@@ -152,11 +152,11 @@ if (has_capability('quizaccess/liveproctoring:deletesnapshots', $context)) {
         'action' => (new moodle_url('/mod/quiz/accessrule/liveproctoring/report.php',
             ['cmid' => $cmid, 'quizid' => $quizid]))->out(false),
         'class'  => 'mt-3',
-        'onsubmit' => "return confirm('Delete ALL snapshots for this quiz? This cannot be undone.');",
+        'onsubmit' => "return confirm('" . get_string('report:confirm_delete_all', 'quizaccess_liveproctoring') . "');",
     ]);
     echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
     echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'deleteall', 'value' => '1']);
-    echo html_writer::tag('button', '🗑️ Delete all snapshots', ['type' => 'submit', 'class' => 'btn btn-danger btn-sm']);
+    echo html_writer::tag('button', get_string('report:delete_all', 'quizaccess_liveproctoring'), ['type' => 'submit', 'class' => 'btn btn-danger btn-sm']);
     echo html_writer::end_tag('form');
 
     // Course-level bulk delete.
@@ -165,11 +165,11 @@ if (has_capability('quizaccess/liveproctoring:deletesnapshots', $context)) {
         'action' => (new moodle_url('/mod/quiz/accessrule/liveproctoring/report.php',
             ['cmid' => $cmid, 'quizid' => $quizid]))->out(false),
         'class'  => 'mt-2',
-        'onsubmit' => "return confirm('Delete ALL snapshots for the entire course? This cannot be undone.');",
+        'onsubmit' => "return confirm('" . get_string('report:confirm_delete_course', 'quizaccess_liveproctoring') . "');",
     ]);
     echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
     echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'deletecourse', 'value' => '1']);
-    echo html_writer::tag('button', '🗑️ Delete all snapshots (course)', ['type' => 'submit', 'class' => 'btn btn-outline-danger btn-sm']);
+    echo html_writer::tag('button', get_string('report:delete_all_course', 'quizaccess_liveproctoring'), ['type' => 'submit', 'class' => 'btn btn-outline-danger btn-sm']);
     echo html_writer::end_tag('form');
 }
 
@@ -211,8 +211,8 @@ if ($userid > 0) {
                 echo html_writer::start_tag('div', ['class' => 'card h-100 shadow-sm border-danger']);
                 echo html_writer::start_tag('div', ['class' => 'card-body p-3']);
                 echo html_writer::tag('div',
-                    html_writer::tag('strong', '📹 مقطع إثبات رسمي (المحاولة ' . $att->attempt . ')') .
-                    html_writer::tag('span', 'دليل خرق', ['class' => 'badge bg-danger float-end']),
+                    html_writer::tag('strong', get_string('report:evidence_clip', 'quizaccess_liveproctoring', $att->attempt)) .
+                    html_writer::tag('span', get_string('report:breach_evidence', 'quizaccess_liveproctoring'), ['class' => 'badge bg-danger float-end']),
                     ['class' => 'mb-2']
                 );
                 echo html_writer::tag('video', '', [
@@ -248,31 +248,31 @@ if ($userid > 0) {
         echo $OUTPUT->heading('🚨 ' . get_string('breach_events', 'quizaccess_liveproctoring'), 3);
         if (!empty($events)) {
             $eventlabels = [
-                'screenshot_attempt'        => '📸 التقاط صورة للشاشة (Screenshot)',
-                'speaking_detected'         => '🗣️ تحدث / أصوات مرتفعة',
-                'tab_switch'                => '⚠️ تبديل نافذة / مغادرة صفحة الامتحان',
-                'camera_blocked'            => '❌ انقطاع أو حجب الكاميرا',
-                'camera_denied'             => '❌ رفض إذن الكاميرا أو المايك',
-                'camera_lost'               => '⚠️ فقدان إشارة الكاميرا',
-                'virtual_camera_detected'   => '🚫 استخدام كاميرا وهمية (Virtual Camera)',
-                'multi_monitor_detected'    => '🖥️ استخدام شاشات متعددة (Multi-Monitor)',
-                'force_terminated'          => '🚪 إنهاء وطرد إجباري من المراقب',
-                'proctor_recording'         => '🎬 تسجيل مقطع إثبات فيديو بواسطة المراقب',
-                'teacher_warning'           => '📢 إنذار مباشر من المراقب',
-                'auto_submitted'            => '🔒 تسليم تلقائي لتجاوز حد المخالفات',
-                'identity_mismatch'         => '👤 عدم تطابق هوية الطالب',
-                'multi_face'                => '👥 ظهور أكثر من شخص أمام الكاميرا',
-                'ai_alert'                  => '🤖 تنبيه سلوك مشبوه من الذكاء الاصطناعي',
+                'screenshot_attempt'        => get_string('eventlabel_screenshot_attempt', 'quizaccess_liveproctoring'),
+                'speaking_detected'         => get_string('eventlabel_speaking_detected', 'quizaccess_liveproctoring'),
+                'tab_switch'                => get_string('eventlabel_tab_switch', 'quizaccess_liveproctoring'),
+                'camera_blocked'            => get_string('eventlabel_camera_blocked', 'quizaccess_liveproctoring'),
+                'camera_denied'             => get_string('eventlabel_camera_denied', 'quizaccess_liveproctoring'),
+                'camera_lost'               => get_string('eventlabel_camera_lost', 'quizaccess_liveproctoring'),
+                'virtual_camera_detected'   => get_string('eventlabel_virtual_camera_detected', 'quizaccess_liveproctoring'),
+                'multi_monitor_detected'    => get_string('eventlabel_multi_monitor_detected', 'quizaccess_liveproctoring'),
+                'force_terminated'          => get_string('eventlabel_force_terminated', 'quizaccess_liveproctoring'),
+                'proctor_recording'         => get_string('eventlabel_proctor_recording', 'quizaccess_liveproctoring'),
+                'teacher_warning'           => get_string('eventlabel_teacher_warning', 'quizaccess_liveproctoring'),
+                'auto_submitted'            => get_string('eventlabel_auto_submitted', 'quizaccess_liveproctoring'),
+                'identity_mismatch'         => get_string('eventlabel_identity_mismatch', 'quizaccess_liveproctoring'),
+                'multi_face'                => get_string('eventlabel_multi_face', 'quizaccess_liveproctoring'),
+                'ai_alert'                  => get_string('eventlabel_ai_alert', 'quizaccess_liveproctoring'),
             ];
 
             echo html_writer::start_tag('table', ['class' => 'table table-hover table-bordered my-2']);
             echo html_writer::start_tag('thead', ['class' => 'table-dark']);
             echo html_writer::tag('tr',
-                html_writer::tag('th', 'نوع الحدث / المخالفة') .
-                html_writer::tag('th', 'مستوى الخطورة') .
-                html_writer::tag('th', 'رقم الإنذار') .
-                html_writer::tag('th', 'التفاصيل / الملاحظة') .
-                html_writer::tag('th', 'الوقت')
+                html_writer::tag('th', get_string('report:event_type', 'quizaccess_liveproctoring')) .
+                html_writer::tag('th', get_string('report:severity', 'quizaccess_liveproctoring')) .
+                html_writer::tag('th', get_string('report:warning_number', 'quizaccess_liveproctoring')) .
+                html_writer::tag('th', get_string('report:details', 'quizaccess_liveproctoring')) .
+                html_writer::tag('th', get_string('report:time', 'quizaccess_liveproctoring'))
             );
             echo html_writer::end_tag('thead');
             echo html_writer::start_tag('tbody');
@@ -291,7 +291,7 @@ if ($userid > 0) {
             echo html_writer::end_tag('tbody');
             echo html_writer::end_tag('table');
         } else {
-            echo html_writer::tag('div', 'لا توجد مخالفات أمنية مسجلة لهذا الطالب.', ['class' => 'alert alert-success my-2']);
+            echo html_writer::tag('div', get_string('report:no_events', 'quizaccess_liveproctoring'), ['class' => 'alert alert-success my-2']);
         }
 
         // 3. Snapshots Gallery.
@@ -300,7 +300,7 @@ if ($userid > 0) {
             'timecreated ASC'
         );
 
-        echo $OUTPUT->heading('📷 لقطات الكاميرا الدورية والخرقية (' . count($snaps) . ')', 3);
+        echo $OUTPUT->heading(get_string('report:snapshots_heading', 'quizaccess_liveproctoring', count($snaps)), 3);
         echo html_writer::start_tag('div', ['class' => 'd-flex flex-wrap gap-3 mt-3']);
         foreach ($snaps as $snap) {
             if (empty($snap->thumbdata)) {
@@ -317,7 +317,7 @@ if ($userid > 0) {
                     'title' => 'Risk: ' . $risk . ' | ' . userdate($snap->timecreated),
                 ]) .
                 html_writer::tag('div',
-                    (!empty($snap->suspicious) ? html_writer::tag('span', '🚨 لقطة خرق', ['class' => 'badge bg-danger d-block mb-1']) : '') .
+                    (!empty($snap->suspicious) ? html_writer::tag('span', get_string('report:violation_snapshot', 'quizaccess_liveproctoring'), ['class' => 'badge bg-danger d-block mb-1']) : '') .
                     html_writer::tag('small', 'Risk: ' . ($risk >= 0 ? $risk : '—') . '/100', ['class' => 'text-muted']) .
                     html_writer::tag('br', '') .
                     html_writer::tag('small', userdate($snap->timecreated, '%H:%M:%S'), ['class' => 'text-muted']),

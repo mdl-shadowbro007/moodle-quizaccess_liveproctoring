@@ -145,25 +145,25 @@ while ((time() - $starttime) < $maxruntime) {
 
         // Status message displayed under risk score.
         if ($virtualcamcount > 0) {
-            $statusmsg = 'كاميرا وهمية محظورة 🚫';
+            $statusmsg = get_string('status_virtual_camera_blocked', 'quizaccess_liveproctoring');
         } else if ($camissues > 0) {
-            $statusmsg = 'الكاميرا محجوبة / مغلقة ❌';
+            $statusmsg = get_string('status_camera_blocked', 'quizaccess_liveproctoring');
         } else if ($screenshotcount > 0) {
-            $statusmsg = "التقاط شاشة ({$screenshotcount}) 📸";
+            $statusmsg = get_string('status_screenshot', 'quizaccess_liveproctoring', $screenshotcount);
         } else if ($speechcount > 0) {
-            $statusmsg = "تحدث / صوت مرصود 🗣️";
+            $statusmsg = get_string('status_speech', 'quizaccess_liveproctoring');
         } else if ($tabcount > 0) {
-            $statusmsg = "تبديل نافذة ({$tabcount}) ⚠️";
+            $statusmsg = get_string('status_tab_switch', 'quizaccess_liveproctoring', $tabcount);
         } else if (!$hasthumb) {
-            $statusmsg = 'متصل (جارٍ تشغيل الكاميرا...)';
+            $statusmsg = get_string('status_camera_starting', 'quizaccess_liveproctoring');
         } else if (isset($row->risk_score) && $row->risk_score < 0) {
-            $statusmsg = 'بانتظار تحليل الذكاء الاصطناعي...';
+            $statusmsg = get_string('status_pending_ai', 'quizaccess_liveproctoring');
         } else if (isset($row->face_detected) && $row->face_detected == 0) {
-            $statusmsg = 'الوجه غير ظاهر ⚠️';
+            $statusmsg = get_string('status_face_not_visible', 'quizaccess_liveproctoring');
         } else if (isset($row->face_count) && $row->face_count > 1) {
-            $statusmsg = 'أكثر من وجه بالصورة ⚠️';
+            $statusmsg = get_string('status_multiple_faces', 'quizaccess_liveproctoring');
         } else {
-            $statusmsg = 'نشط وطبيعي ✅';
+            $statusmsg = get_string('status_active', 'quizaccess_liveproctoring');
         }
 
         $lasteventtime = $ev ? (int) $ev->last_event_time : 0;

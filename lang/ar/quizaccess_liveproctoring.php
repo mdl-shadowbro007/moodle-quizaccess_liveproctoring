@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Arabic language strings for quizaccess_liveproctoring.
+ * Language strings for quizaccess_liveproctoring (English).
  *
  * @package   quizaccess_liveproctoring
  * @copyright 2026 Energy & Water Academy
@@ -24,143 +24,197 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'المراقبة الحية بالذكاء الاصطناعي';
-$string['plugindescription'] = 'يراقب الطلاب أثناء الامتحانات عبر لقطات من الكاميرا وتحليل ذكاء اصطناعي مخصص، مع لوحة تحكم حية للمراقب.';
+$string['pluginname'] = 'Live Proctoring with AI';
+$string['plugindescription'] = 'Monitors students during quiz attempts using webcam snapshots and a custom AI API. Includes a live teacher dashboard.';
 
-// إعدادات الامتحان.
-$string['setting:enablecamera'] = 'تفعيل مراقبة الكاميرا';
-$string['setting:enableai'] = 'تفعيل تحليل الذكاء الاصطناعي';
-$string['setting:snapshotinterval'] = 'الفترة بين اللقطات (بالثواني)';
-$string['setting:resolution'] = 'دقة كاميرا الويب (العرض بالبكسل)';
-$string['setting:referencerequired'] = 'إلزامية التحقق من الهوية (صورة مرجعية قبل الاختبار)';
-$string['task:analyzesnapshots'] = 'تحليل لقطات المراقبة المعلقة بالذكاء الاصطناعي';
-$string['setting:warninglimit'] = 'الحد الأقصى للتحذيرات';
-$string['setting:autosubmit'] = 'التسليم التلقائي عند بلوغ الحد';
-$string['setting:showwatermark'] = 'عرض العلامة المائية باسم الطالب';
-$string['setting:blocktabs'] = 'التحذير عند تبديل النافذة';
-$string['setting:requiremic'] = 'إلزامية تشغيل الميكروفون مع الكاميرا';
-$string['setting:detectspeech'] = 'رصد التحدث والأصوات المرتفعة';
-$string['setting:preventscreenshot'] = 'حظر ورصد لقطات الشاشة والطباعة ومسح الحافظة';
-$string['setting:blockvirtualcamera'] = 'حظر الكاميرات الوهمية وبرامج البث (OBS / V4L2)';
-$string['setting:blockmultiscreen'] = 'حظر استخدام شاشات عرض متعددة أو شاشات ممتدة';
-$string['setting:reconnectgrace'] = 'مهلة استعادة الكاميرا بالثواني قبل الطرد التلقائي';
+// Settings.
+$string['setting:enablecamera'] = 'Enable camera proctoring';
+$string['setting:enableai'] = 'Enable AI analysis';
+$string['setting:snapshotinterval'] = 'Snapshot interval (seconds)';
+$string['setting:resolution'] = 'Webcam resolution (width in px)';
+$string['setting:referencerequired'] = 'Require identity verification (reference photo)';
+$string['task:analyzesnapshots'] = 'Analyze pending proctoring snapshots with AI';
+$string['setting:warninglimit'] = 'Maximum warnings before action';
+$string['setting:autosubmit'] = 'Auto-submit on warning limit';
+$string['setting:showwatermark'] = 'Show student name watermark';
+$string['setting:blocktabs'] = 'Warn on tab/window switch';
+$string['setting:requiremic'] = 'Require microphone along with webcam';
+$string['setting:detectspeech'] = 'Detect speech and loud conversations';
+$string['setting:preventscreenshot'] = 'Detect & block screenshot / print';
+$string['setting:blockvirtualcamera'] = 'Block virtual cameras & OBS drivers';
+$string['setting:blockmultiscreen'] = 'Block multiple displays / secondary monitors';
+$string['setting:reconnectgrace'] = 'Camera reconnect grace period (seconds)';
 
-// إعدادات المشرف.
-$string['setting:aiapiurl'] = 'عنوان URL لـ AI API';
-$string['setting:aiapiurldesc'] = 'الرابط الكامل لـ API الذكاء الاصطناعي الخاص بك.';
-$string['setting:aiapikey'] = 'مفتاح AI API';
-$string['setting:aiapidesc'] = 'مفتاح المصادقة (Bearer Token) لـ API الذكاء الاصطناعي.';
-$string['setting:aimodel'] = 'اسم نموذج الذكاء الاصطناعي';
-$string['setting:aimodeldesc'] = 'معرف النموذج في حال استخدام واجهات OpenAI / OpenRouter (مثل openrouter/free أو google/gemma-4-31b-it:free أو gpt-4o-mini).';
-$string['setting:aitimeout'] = 'مهلة انتظار AI API (بالثواني)';
-$string['setting:aitimeoutdesc'] = 'المدة القصوى للانتظار قبل اعتبار الطلب فاشلاً.';
-$string['setting:globalheading'] = 'إعدادات AI API العامة';
+// Global admin settings.
+$string['setting:aiapiurl'] = 'AI API endpoint URL';
+$string['setting:aiapiurldesc'] = 'Full URL of your custom AI proctoring API (e.g. https://myai.example.com/analyze).';
+$string['setting:aiapikey'] = 'AI API key';
+$string['setting:aiapidesc'] = 'Bearer token / API key to authenticate with your AI service.';
+$string['setting:aimodel'] = 'AI Model Name';
+$string['setting:aimodeldesc'] = 'Model ID for OpenAI / OpenRouter endpoints (e.g. openrouter/free, google/gemma-4-31b-it:free, gpt-4o-mini).';
+$string['setting:aitimeout'] = 'AI API timeout (seconds)';
+$string['setting:aitimeoutdesc'] = 'How long to wait for AI API response before giving up.';
+$string['setting:globalheading'] = 'Global AI API Settings';
 
-// رسائل الطالب.
-$string['studentnotice'] = '📷 هذا الامتحان يستخدم المراقبة الحية. ستكون الكاميرا نشطة طوال مدة الامتحان. تأكد من الإضاءة الجيدة وإبقاء وجهك ظاهراً.';
-$string['warningtitle'] = '⚠️ تحذير مراقبة';
-$string['warningmessage'] = 'تم رصد مخالفة في نظام المراقبة.';
-$string['warningcount'] = 'تحذير';
-$string['camerablocked'] = 'تم رفض الوصول إلى الكاميرا. يرجى السماح بالوصول ثم إعادة تحميل الصفحة.';
-$string['tabswitchwarning'] = 'غادرت نافذة الامتحان.';
-$string['autosubmitmessage'] = 'تجاوزت الحد الأقصى للمخالفات. تم تسليم امتحانك تلقائياً.';
-$string['cameragate_title'] = 'المراقبة بالكاميرا إلزامية لدخول هذا الاختبار';
-$string['cameragate_desc'] = 'هذا الاختبار خاضع للمراقبة المباشرة. الأسئلة ستبقى محجوبة بالكامل حتى يتم تفعيل الكاميرا والموافقة عليها.';
-$string['cameragate_btn'] = '📷 تفعيل الكاميرا والموافقة للدخول';
-$string['cameragate_retry'] = '🔄 إعادة المحاولة والسماح بالكاميرا';
-$string['cameragate_denied'] = 'تم رفض الوصول إلى الكاميرا! لا يمكن دخول الامتحان دون السماح للكاميرا من إعدادات المتصفح.';
-$string['cameragate_lost'] = 'انقطعت الكاميرا! يرجى إعادة تشغيل الكاميرا فوراً قبل إخراجك من الامتحان وتسليمه تلقائياً.';
-$string['ejectedmessage'] = 'تم إنهاء وإغلاق محاولة الامتحان الخاصة بك من قِبل مراقب الامتحان بسبب مخالفة قواعد المراقبة. لا يمكنك الوصول لهذا الامتحان مجدداً.';
-$string['warninglimitexceeded'] = 'لقد تجاوزت الحد الأقصى المسموح به من مخالفات المراقبة. تم تسليم وقفل الامتحان.';
-$string['virtualcamerablocked'] = 'تم اكتشاف كاميرا وهمية ({$a}). يُمنع منعاً باتاً استخدام الكاميرات الافتراضية وبرامج البث أثناء الامتحان. يرجى اختيار كاميرا الويب الحقيقية للمتابعة.';
-$string['multimonitorwarning'] = 'تم اكتشاف شاشات عرض متعددة متصلة بجهازك. يُمنع استخدام شاشات إضافية أثناء الامتحان لضمان النزاهة.';
+// Student notices.
+$string['studentnotice'] = '📷 This exam uses Live Proctoring. Your webcam will be active throughout the exam. Ensure good lighting and keep your face visible.';
+$string['warningtitle'] = '⚠️ Proctoring Warning';
+$string['warningmessage'] = 'A proctoring violation has been detected.';
+$string['warningcount'] = 'Warning';
+$string['camerablocked'] = 'Camera access was denied. Please allow camera access and reload the page to continue the exam.';
+$string['tabswitchwarning'] = 'You switched away from the exam window.';
+$string['autosubmitmessage'] = 'You have exceeded the maximum number of violations. Your exam has been submitted automatically.';
+$string['cameragate_title'] = 'Webcam Proctoring Required';
+$string['cameragate_desc'] = 'This exam requires an active camera. Questions remain completely blocked until camera access is granted.';
+$string['cameragate_btn'] = '📷 Enable Camera & Enter Exam';
+$string['cameragate_retry'] = '🔄 Retry Camera Access';
+$string['cameragate_denied'] = 'Camera access denied! You must allow camera access in browser permissions to take this exam.';
+$string['cameragate_lost'] = 'Camera feed was disconnected! Please restore camera or your exam will be terminated.';
+$string['cameragate_reconnect_desc'] = 'The exam has been temporarily paused because the camera or microphone stream was disconnected. Please re-enable them immediately before the remaining time expires, or you will be removed from the exam and it will be submitted automatically.';
+$string['cameragate_reconnect_btn'] = '🔄 Re-enable Camera & Mic and Continue Exam';
+$string['cameragate_countdown'] = '⏰ Time remaining: <span id="lp-countdown">{$a}</span> seconds before automatic submission';
+$string['cameragate_connecting'] = '⏳ Connecting to camera...';
+$string['ejectedmessage'] = 'Your exam attempt has been terminated by the proctor due to proctoring violations. You can no longer access this quiz.';
+$string['warninglimitexceeded'] = 'You have exceeded the maximum allowed proctoring violations. Your exam has been submitted and locked.';
+$string['virtualcamerablocked'] = 'Virtual camera detected ({$a}). Virtual cameras and broadcasting software are strictly prohibited. Please select your physical webcam to proceed.';
+$string['multimonitorwarning'] = 'Multiple displays detected. Using secondary or extended monitors is prohibited during the exam.';
 
-// لوحة المراقب.
-$string['livemonitor'] = 'المراقبة الحية';
-$string['viewreport'] = 'تقرير ما بعد الامتحان';
-$string['activestudents'] = 'الطلاب النشطون';
-$string['suspicious'] = 'مشبوه';
-$string['lastupdate'] = 'آخر تحديث';
-$string['connecting'] = 'جارٍ الاتصال بالبث الحي…';
-$string['riskhigh'] = 'خطر مرتفع';
-$string['riskmedium'] = 'تحذير';
-$string['riskok'] = 'طبيعي';
-$string['facenotdetected'] = 'لا يوجد وجه';
-$string['multiplefaces'] = 'وجوه متعددة';
-$string['lastseen'] = 'آخر ظهور';
-$string['nostudents'] = 'بانتظار بدء الطلاب للاختبار...';
-$string['nostudentsdesc'] = 'ستظهر كاميرات وحالات الطلاب هنا تلقائياً فور بدء محاولاتهم.';
+// Teacher dashboard.
+$string['livemonitor'] = 'Live Monitor';
+$string['viewreport'] = 'Post-Exam Report';
+$string['activestudents'] = 'Active Students';
+$string['suspicious'] = 'Suspicious';
+$string['lastupdate'] = 'Last Update';
+$string['connecting'] = 'Connecting to live feed…';
+$string['riskhigh'] = 'High Risk';
+$string['riskmedium'] = 'Warning';
+$string['riskok'] = 'OK';
+$string['facenotdetected'] = 'No face';
+$string['multiplefaces'] = 'Multiple faces';
+$string['lastseen'] = 'Last seen';
+$string['nostudents'] = 'Waiting for students to start...';
+$string['nostudentsdesc'] = 'Active student webcam feeds will appear here automatically once attempts begin.';
 
-// قاعة الامتحان المرئية (زووم).
-$string['examhall'] = 'قاعة المراقبة المرئية';
-$string['spotlight'] = '🎥 مراقبة حية ومباشرة';
-$string['spotlight_title'] = '🔴 بث فيديو حي ومباشر';
-$string['connecting_live'] = '📡 جارٍ الاتصال المباشر بكاميرا الطالب...';
-$string['live_active'] = '🟢 متصل ومباشر (30 FPS)';
-$string['send_warning'] = '📢 إرسال إنذار فوري';
-$string['warning_placeholder'] = 'اكتب رسالة تنبيه تظهر للطالب فوراً...';
-$string['terminate_btn'] = '🚪 طرد الطالب وإنهاء اختباره';
-$string['terminate_prompt'] = 'هل أنت متأكد من رغبتك في سحب ورقة الاختبار وطرد هذا الطالب فوراً؟';
-$string['filter_all'] = 'جميع الطلاب';
-$string['filter_flagged'] = 'المخالفون فقط';
-$string['sound_toggle'] = 'أصوات التنبيه';
-$string['fullscreen'] = 'ملء الشاشة';
-$string['warning_sent'] = 'تم إرسال الإنذار للطالب بنجاح!';
-$string['studentaudio'] = 'صوت الطالب';
-$string['audiomuted'] = 'الصوت: مكتوم';
-$string['audiounmuted'] = 'الصوت: مفعّل';
-$string['classroom'] = 'الفصل / المجموعة';
-$string['record_clip'] = 'تسجيل مقطع إثبات';
-$string['recording_clip'] = 'جارٍ تسجيل الإثبات';
-$string['stop_record_clip'] = 'إيقاف وحفظ الإثبات';
-$string['clip_saved'] = 'تم حفظ وتوثيق مقطع الفيديو كدليل رسمي في تقرير الامتحان بنجاح!';
-$string['evidence_videos'] = 'مقاطع الفيديو المسجلة كدليل إثبات';
-$string['no_evidence_videos'] = 'لا توجد مقاطع فيديو مسجلة لهذا الطالب.';
-$string['breach_events'] = 'سجل الخروقات والمخالفات الأمنية';
-$string['screenshot_detected'] = 'محاولة التقاط صورة للشاشة (Screenshot)';
-$string['speaking_detected'] = 'رصد تحدث أو أصوات مرتفعة أثناء الاختبار';
-$string['face_disappeared'] = 'اختفاء وجه الطالب من إطار الكاميرا';
-$string['cameramic_required'] = 'الكاميرا والميكروفون إلزاميان تماماً لدخول هذا الامتحان، ولا يُقبل البدء دونهما.';
+// Zoom Exam Hall strings.
+$string['examhall'] = 'Live Exam Hall';
+$string['spotlight'] = 'Live Video & Spotlight';
+$string['spotlight_title'] = 'Live Direct Video Stream';
+$string['connecting_live'] = 'Connecting to candidate camera...';
+$string['live_active'] = 'Connected Live (30 FPS)';
+$string['send_warning'] = 'Send Instant Warning';
+$string['warning_placeholder'] = 'Type direct warning to flash on student screen...';
+$string['terminate_btn'] = 'Force Terminate Exam';
+$string['terminate_prompt'] = 'Are you sure you want to terminate this student\'s exam attempt immediately?';
+$string['filter_all'] = 'All Candidates';
+$string['filter_flagged'] = 'Flagged Only';
+$string['sound_toggle'] = 'Alert Sound';
+$string['fullscreen'] = 'Fullscreen Hall';
+$string['warning_sent'] = 'Warning sent successfully!';
+$string['studentaudio'] = 'Student Audio';
+$string['audiomuted'] = 'Audio: Muted';
+$string['audiounmuted'] = 'Audio: Active';
+$string['classroom'] = 'Classroom / Group';
+$string['record_clip'] = 'Record Evidence Clip';
+$string['recording_clip'] = 'Recording Evidence';
+$string['stop_record_clip'] = 'Stop & Save Evidence';
+$string['clip_saved'] = 'Incident video evidence recorded and saved successfully!';
+$string['evidence_videos'] = 'Recorded Evidence Video Clips';
+$string['no_evidence_videos'] = 'No evidence video clips recorded for this student.';
+$string['breach_events'] = 'Breach & Security Events Log';
+$string['screenshot_detected'] = 'Screenshot Attempt Detected';
+$string['speaking_detected'] = 'Speech or loud conversation detected';
+$string['face_disappeared'] = 'Student face not detected in frame';
+$string['status_virtual_camera_blocked'] = 'Virtual camera blocked 🚫';
+$string['status_camera_blocked'] = 'Camera blocked / offline ❌';
+$string['status_screenshot'] = 'Screenshot captured ({$a}) 📸';
+$string['status_speech'] = 'Speech / sound detected 🗣️';
+$string['status_tab_switch'] = 'Tab switch ({$a}) ⚠️';
+$string['status_camera_starting'] = 'Connected (starting camera...)';
+$string['status_pending_ai'] = 'Waiting for AI analysis...';
+$string['status_face_not_visible'] = 'Face not visible ⚠️';
+$string['status_multiple_faces'] = 'Multiple faces detected ⚠️';
+$string['status_active'] = 'Active and normal ✅';
 
-// التحقق المسبق من الكاميرا والمايك قبل بدء الامتحان.
-$string['precheck_title'] = 'فحص ومطابقة الكاميرا والميكروفون قبل بدء الاختبار';
-$string['precheck_desc'] = 'هذا الاختبار يخضع للمراقبة المرئية الحية والذكاء الاصطناعي. زر (بدء المحاولة الآن) مقفل ولن يتم تفعيله إلا بعد السماح بالكاميرا والمايك أدناه والتحقق من جهازك.';
-$string['precheck_badge'] = 'خاضع للمراقبة الحية والذكاء الاصطناعي';
-$string['precheck_placeholder'] = 'اضغط على الزر أدناه لتفعيل الكاميرا والمايك والتأكد من وضوح صورتك ومطابقة مظهرك.';
-$string['precheck_cam_status'] = 'كاميرا الويب';
-$string['precheck_mic_status'] = 'الميكروفون';
-$string['precheck_screen_status'] = 'شاشة العرض';
-$string['precheck_waiting'] = 'في انتظار الصلاحيات';
-$string['precheck_checking'] = 'جارٍ فحص الجهاز...';
-$string['precheck_cam_ok'] = 'متصلة ومطابقة';
-$string['precheck_mic_ok'] = 'متصل ونشط';
-$string['precheck_screen_ok'] = 'شاشة واحدة معتمدة';
-$string['precheck_btn_verify'] = 'السماح بالكاميرا والمايك لتفعيل زر بدء الاختبار';
-$string['precheck_btn_verifying'] = 'جارٍ الاتصال والتحقق من الجهاز...';
-$string['precheck_btn_verified'] = 'تم التحقق من الكاميرا والجهاز بنجاح';
-$string['precheck_success'] = 'تم التحقق من الكاميرا والميكروفون بنجاح! تم تفعيل زر (بدء المحاولة الآن) أدناه. بالتوفيق في اختبارك!';
-$string['button_locked_hint'] = 'يجب تفعيل الكاميرا والميكروفون في صندوق التحقق بالأعلى أولاً لتفعيل هذا الزر.';
-$string['must_verify_first'] = 'يرجى إكمال فحص الكاميرا والمايك والموافقة عليها بالأعلى أولاً قبل بدء المحاولة!';
+// Post-exam report strings.
+$string['report:evidence_clip'] = '📹 Official Evidence Clip (Attempt {$a})';
+$string['report:breach_evidence'] = 'Breach Evidence';
+$string['report:event_type'] = 'Event / Violation Type';
+$string['report:severity'] = 'Severity Level';
+$string['report:warning_number'] = 'Warning Number';
+$string['report:details'] = 'Details / Note';
+$string['report:time'] = 'Time';
+$string['report:no_events'] = 'No security violations recorded for this student.';
+$string['report:snapshots_heading'] = '📷 Periodic & Violation Camera Snapshots ({$a})';
+$string['report:violation_snapshot'] = '🚨 Violation Snapshot';
+$string['report:snapshots'] = 'Snapshots';
+$string['report:max_risk'] = 'Max Risk';
+$string['report:avg_risk'] = 'Avg Risk';
+$string['report:view_snapshots'] = 'View Snapshots';
+$string['report:delete_all'] = '🗑️ Delete all snapshots';
+$string['report:delete_all_course'] = '🗑️ Delete all snapshots (course)';
+$string['report:confirm_delete_all'] = 'Delete ALL snapshots for this quiz? This cannot be undone.';
+$string['report:confirm_delete_course'] = 'Delete ALL snapshots for the entire course? This cannot be undone.';
+$string['report:deleted_quiz'] = 'All snapshots for this quiz have been deleted.';
+$string['report:deleted_course'] = 'All snapshots for this course have been deleted.';
+$string['eventlabel_screenshot_attempt'] = '📸 Screenshot Attempt (Screenshot)';
+$string['eventlabel_speaking_detected'] = '🗣️ Speech / Loud Voices';
+$string['eventlabel_tab_switch'] = '⚠️ Tab Switch / Left Exam Page';
+$string['eventlabel_camera_blocked'] = '❌ Camera Interrupted or Blocked';
+$string['eventlabel_camera_denied'] = '❌ Camera or Microphone Permission Denied';
+$string['eventlabel_camera_lost'] = '⚠️ Camera Signal Lost';
+$string['eventlabel_virtual_camera_detected'] = '🚫 Virtual Camera Detected (Virtual Camera)';
+$string['eventlabel_multi_monitor_detected'] = '🖥️ Multiple Displays Detected (Multi-Monitor)';
+$string['eventlabel_force_terminated'] = '🚪 Force Terminated and Ejected by Proctor';
+$string['eventlabel_proctor_recording'] = '🎬 Video Evidence Clip Recorded by Proctor';
+$string['eventlabel_teacher_warning'] = '📢 Direct Warning from Proctor';
+$string['eventlabel_auto_submitted'] = '🔒 Auto-Submitted Due to Violation Limit';
+$string['eventlabel_identity_mismatch'] = '👤 Student Identity Mismatch';
+$string['eventlabel_multi_face'] = '👥 Multiple People Detected in Camera';
+$string['eventlabel_ai_alert'] = '🤖 Suspicious Behavior Alert from AI';
+$string['cameramic_required'] = 'Webcam and Microphone access are strictly required to enter this exam.';
 
-// الصلاحيات.
-$string['liveproctoring:viewmonitor'] = 'عرض شاشة المراقبة الحية';
-$string['liveproctoring:viewsnapshots'] = 'عرض لقطات صور الامتحان';
-$string['liveproctoring:deletesnapshots'] = 'حذف لقطات صور الامتحان';
-$string['liveproctoring:manage'] = 'إدارة إعدادات المراقبة الحية';
+// Pre-Exam Device Verification strings.
+$string['precheck_title'] = 'Pre-Exam Camera & Microphone Verification';
+$string['precheck_desc'] = 'This exam requires live camera and microphone proctoring. The (Attempt quiz now) button is locked until you authorize your camera and microphone below.';
+$string['precheck_badge'] = 'Live Proctoring Active';
+$string['precheck_placeholder'] = 'Click the button below to authorize camera & mic and preview your video.';
+$string['precheck_cam_status'] = 'Webcam Device';
+$string['precheck_mic_status'] = 'Microphone Device';
+$string['precheck_screen_status'] = 'Display Screen';
+$string['precheck_waiting'] = 'Waiting for permission';
+$string['precheck_checking'] = 'Verifying hardware...';
+$string['precheck_cam_ok'] = 'Connected & Verified';
+$string['precheck_cam_virtual'] = '❌ Virtual camera rejected';
+$string['precheck_mic_ok'] = 'Connected & Active';
+$string['precheck_screen_ok'] = 'Single Display Verified';
+$string['precheck_screen_multiple'] = '❌ Multiple displays';
+$string['precheck_btn_verify'] = 'Authorize Camera & Mic to Enable Attempt Button';
+$string['precheck_btn_retry'] = 'Retry Verification';
+$string['precheck_btn_verifying'] = 'Connecting & verifying hardware...';
+$string['precheck_btn_verified'] = 'Device & Camera Verified Successfully';
+$string['precheck_success'] = 'Camera & Microphone verified successfully! The (Attempt quiz now) button below is now active. Good luck!';
+$string['button_locked_hint'] = 'You must authorize camera and microphone in the verification box above to unlock this button.';
+$string['must_verify_first'] = 'Please complete the Camera and Microphone pre-check verification before starting the attempt!';
 
-// الخصوصية.
-$string['privacy:metadata:quizaccess_liveproctoring_snaps'] = 'تخزين لقطات الكاميرا ودرجات الخطر الصادرة عن الذكاء الاصطناعي أثناء محاولات الاختبار.';
-$string['privacy:metadata:quizaccess_liveproctoring_snaps:userid'] = 'معرف الطالب الذي تتم مراقبته.';
-$string['privacy:metadata:quizaccess_liveproctoring_snaps:quizid'] = 'معرف الاختبار المراقب.';
-$string['privacy:metadata:quizaccess_liveproctoring_snaps:attemptid'] = 'معرف محاولة الاختبار.';
-$string['privacy:metadata:quizaccess_liveproctoring_snaps:risk_score'] = 'درجة الخطر المحسوبة عبر الذكاء الاصطناعي.';
-$string['privacy:metadata:quizaccess_liveproctoring_snaps:face_detected'] = 'ما إذا تم اكتشاف وجه في الصورة.';
-$string['privacy:metadata:quizaccess_liveproctoring_snaps:suspicious'] = 'ما إذا تم رصد سلوك مشبوه.';
-$string['privacy:metadata:quizaccess_liveproctoring_snaps:timecreated'] = 'وقت التقاط الصورة.';
-$string['privacy:metadata:quizaccess_liveproctoring_events'] = 'تخزين سجل المخالفات وأحداث المراقبة أثناء الامتحان.';
-$string['privacy:metadata:quizaccess_liveproctoring_events:userid'] = 'معرف المستخدم الذي تسبب في الحدث.';
-$string['privacy:metadata:quizaccess_liveproctoring_events:attemptid'] = 'معرف المحاولة التي وقع فيها الحدث.';
-$string['privacy:metadata:quizaccess_liveproctoring_events:eventtype'] = 'نوع حدث المراقبة.';
-$string['privacy:metadata:quizaccess_liveproctoring_events:severity'] = 'مستوى خطورة الحدث.';
-$string['privacy:metadata:quizaccess_liveproctoring_events:timecreated'] = 'وقت وقوع الحدث.';
-$string['privacy:metadata:core_files'] = 'ملفات صور الكاميرا المحفوظة في نظام المراقبة الحية.';
+// Capabilities.
+$string['liveproctoring:viewmonitor'] = 'View live proctoring monitor';
+$string['liveproctoring:viewsnapshots'] = 'View exam snapshots';
+$string['liveproctoring:deletesnapshots'] = 'Delete exam snapshots';
+$string['liveproctoring:manage'] = 'Manage live proctoring settings';
+
+// Privacy strings.
+$string['privacy:metadata:quizaccess_liveproctoring_snaps'] = 'Stores webcam snapshot records and AI risk scores taken during quiz attempts.';
+$string['privacy:metadata:quizaccess_liveproctoring_snaps:userid'] = 'The ID of the student being monitored.';
+$string['privacy:metadata:quizaccess_liveproctoring_snaps:quizid'] = 'The ID of the quiz being proctored.';
+$string['privacy:metadata:quizaccess_liveproctoring_snaps:attemptid'] = 'The ID of the quiz attempt.';
+$string['privacy:metadata:quizaccess_liveproctoring_snaps:risk_score'] = 'The risk score calculated by AI analysis.';
+$string['privacy:metadata:quizaccess_liveproctoring_snaps:face_detected'] = 'Whether a face was detected in the frame.';
+$string['privacy:metadata:quizaccess_liveproctoring_snaps:suspicious'] = 'Whether suspicious behavior was flagged.';
+$string['privacy:metadata:quizaccess_liveproctoring_snaps:timecreated'] = 'Timestamp when the snapshot was recorded.';
+$string['privacy:metadata:quizaccess_liveproctoring_events'] = 'Stores proctoring violations and events during quiz attempts.';
+$string['privacy:metadata:quizaccess_liveproctoring_events:userid'] = 'The ID of the user who triggered the event.';
+$string['privacy:metadata:quizaccess_liveproctoring_events:attemptid'] = 'The ID of the attempt in which the event occurred.';
+$string['privacy:metadata:quizaccess_liveproctoring_events:eventtype'] = 'The type of proctoring event.';
+$string['privacy:metadata:quizaccess_liveproctoring_events:severity'] = 'The severity level of the event.';
+$string['privacy:metadata:quizaccess_liveproctoring_events:timecreated'] = 'Timestamp when the event occurred.';
+$string['privacy:metadata:core_files'] = 'Webcam snapshot image files stored by the live proctoring system.';
